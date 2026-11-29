@@ -99,7 +99,7 @@ def test_evaluation_regions(reference: Reference) -> None:
 GOOD: dict[str, Any] = {
     "planting_status": PlantingStatus.OK,
     "true_alt_reads": 16,
-    "min_alt_reads": 3,
+    "min_covered_alt_reads": 3,
     "aligned_alt_reads": 15,
     "happy_decision": "TP",
     "happy_kind": "gm",
@@ -111,7 +111,10 @@ GOOD: dict[str, Any] = {
 NO_READS, NOT_ANNOTATED = PlantingStatus.NO_READS, OutcomeClass.NOT_ANNOTATED
 CASES = [
     ({"planting_status": NO_READS, "true_alt_reads": 0}, OutcomeClass.NOT_SIMULATED, None),
-    ({"true_alt_reads": 2, "aligned_alt_reads": 2}, OutcomeClass.NOT_COVERED, "simulated"),
+    ({"true_alt_reads": 2, "aligned_alt_reads": 2, "happy_decision": "FN", "happy_kind": "."},
+     OutcomeClass.NOT_COVERED, "simulated"),
+    # a thin variant that was called is scored normally
+    ({"true_alt_reads": 2, "aligned_alt_reads": 2}, OutcomeClass.CORRECT, "reported"),
     ({"aligned_alt_reads": 7, "happy_decision": "FN"}, OutcomeClass.MISMAPPED, "covered"),
     # a called allele is not mismapped, even if clipped reads hide it (long indels)
     ({"aligned_alt_reads": 2}, OutcomeClass.CORRECT, "reported"),
@@ -126,6 +129,22 @@ CASES = [
     ({}, OutcomeClass.CORRECT, "reported"),
     ({"aligned_alt_reads": None}, OutcomeClass.CORRECT, "reported"),
 ]  # fmt: skip
+
+
+def test_not_covered_reachable_after_planting_check() -> None:
+    """A variant the planting check accepts (status ok, default min_alt_reads 1) can still be
+    not_covered: the two simulation classes use separate thresholds."""
+    thin = VariantEvidence(**{**GOOD, "true_alt_reads": 2, "aligned_alt_reads": 2,
+                              "happy_decision": "FN", "happy_kind": "."})  # fmt: skip
+    result = attribute(_expected(), thin, mismapped_fraction=0.5)
+    assert (result.outcome, result.stage) == (OutcomeClass.NOT_COVERED, "simulated")
+    enough = VariantEvidence(**{**GOOD, "true_alt_reads": 3, "aligned_alt_reads": 3,
+                                "happy_decision": "FN", "happy_kind": "."})  # fmt: skip
+    assert attribute(_expected(), enough, mismapped_fraction=0.5).outcome == OutcomeClass.NOT_CALLED
+    lower = VariantEvidence(**{**GOOD, "true_alt_reads": 2, "aligned_alt_reads": 2,
+                               "happy_decision": "FN", "happy_kind": ".",
+                               "min_covered_alt_reads": 2})  # fmt: skip
+    assert attribute(_expected(), lower, mismapped_fraction=0.5).outcome == OutcomeClass.NOT_CALLED
 
 
 @pytest.mark.parametrize(("change", "outcome", "stage"), CASES)

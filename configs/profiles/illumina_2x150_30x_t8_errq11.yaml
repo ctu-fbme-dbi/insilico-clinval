@@ -1,0 +1,17 @@
+# Control profile: illumina_2x150_30x_t8 with a realistic base quality of erroneous bases.
+# Mason's default gives sequencing errors nearly the quality of correct bases (median Q34 for
+# minority bases on haploid chrX:20-22 Mb of acmg_sf32_short3, Q39 for correct bases). Real HG002
+# (NovaSeq 6000, same Sarek) has median Q11 for erroneous and Q37 for correct bases. Only the
+# quality of erroneous bases changes here; error rates and everything else stay as in the baseline.
+schema_version: 1
+name: illumina-2x150-30x-t8-errq11
+technology: illumina
+read_length: 150
+fragment: { model: normal, mean: 400, sd: 60 }
+coverage: 30
+threads: 8
+illumina:
+  mismatch_quality_mean_begin: 11
+  mismatch_quality_mean_end: 11
+  mismatch_quality_stddev_begin: 3
+  mismatch_quality_stddev_end: 3

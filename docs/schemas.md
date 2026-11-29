@@ -265,7 +265,7 @@ digest are recorded in `RunManifest.tools`.
 | `coverage` | mean depth of a diploid locus; haploid segments get half |
 | `threads` | Mason threads (default 1); **part of the determinism key** (one RNG per thread) |
 | `chunk_size` | Mason `--chunk-size` (≥ 65536, default 65536); also affects the output |
-| `illumina` | optional Mason error-model overrides: `prob_mismatch`, `prob_mismatch_scale`, `prob_mismatch_begin`, `prob_mismatch_end`, `prob_insert`, `prob_deletion` (null = Mason default) |
+| `illumina` | optional Mason error-model overrides: `prob_mismatch`, `prob_mismatch_scale`, `prob_mismatch_begin`, `prob_mismatch_end`, `prob_insert`, `prob_deletion`; PHRED quality of erroneous bases `mismatch_quality_mean_begin`, `mismatch_quality_mean_end`, `mismatch_quality_stddev_begin`, `mismatch_quality_stddev_end` (null = Mason default; mason_simulator 2.0.9: mean 40 → 30, SD 3 → 15, close to the quality of correct bases) |
 
 ## Simulation outputs (step 3)
 
@@ -374,7 +374,7 @@ representation: it is not a false report and is listed in that variant's evidenc
 only is not a false report (it has no expected report decision).
 
 `OutcomeSet`: `schema_version`, `sample_id`, `pipeline`, `parameters` (`window_pad`,
-`mismapped_fraction`, `edge_bp`), `records` (one per planted variant, by `variant_id`),
+`mismapped_fraction`, `min_covered_alt_reads`, `edge_bp`, `happy_gender`), `records` (one per planted variant, by `variant_id`),
 `false_reports` (sorted by position). `outcomes.tsv` lists the records of all compared samples.
 
 `OutcomeClass`, ordered along the pipeline (first failing stage wins):
@@ -382,7 +382,7 @@ only is not a false report (it has no expected report decision).
 | Class | Meaning |
 |---|---|
 | `not_simulated` | variant not present in simulated reads (true alignments) — framework error |
-| `not_covered` | insufficient simulated depth at locus |
+| `not_covered` | planted (planting check `ok`) but fewer than `min_covered_alt_reads` (compare option, default 3) true ALT reads at the locus and not called with the right genotype — too few for any caller; the planting check's `min_alt_reads` (default 1) only decides `not_simulated` |
 | `mismapped` | allele not called and reads carrying it not aligned to the true locus (e.g. paralogues); a called allele is never `mismapped`, because aligners clip reads around long indels |
 | `not_called` | absent from raw VCF |
 | `filtered` | in raw VCF but removed / FILTER≠PASS |

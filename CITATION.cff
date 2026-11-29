@@ -8,10 +8,11 @@ type: software
 authors:
   - family-names: "Dvorský"
     given-names: "Bohuslav"
+    orcid: "https://orcid.org/0009-0000-4517-0570"
     affiliation: "Department of Biomedical Informatics, Faculty of Biomedical Engineering, Czech Technical University in Prague"
-version: "1.0.0"
-doi: "10.5281/zenodo.23859473"
-date-released: "2026-11-01"
+version: "1.1.0"
+doi: "10.5281/zenodo.23859472"
+date-released: "2026-11-29"
 repository-code: "https://github.com/ctu-fbme-dbi/insilico-clinval"
 identifiers:
   - type: doi

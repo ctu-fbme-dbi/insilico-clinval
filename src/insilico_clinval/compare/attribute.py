@@ -4,6 +4,13 @@ The checks run in pipeline order and the first failing check sets the outcome cl
 beyond the variant's evaluation level are not scored: a ``calling`` variant that is called with
 the right genotype is ``correct``. A pipeline without tertiary analysis is scored as if every
 variant had the ``calling`` level.
+
+The two simulation checks use separate thresholds. ``not_simulated`` follows the planting check
+(a carrying haplotype has fewer than ``min_alt_reads`` ALT reads in Mason's true alignments,
+default 1). ``not_covered`` applies to a variant that was planted but whose true ALT reads are
+fewer than ``min_covered_alt_reads`` (a comparison parameter, default 3): too few reads for any
+caller, so a miss there is a property of the simulation, not of the pipeline. A variant called
+with the right genotype is never ``not_covered``.
 """
 
 from __future__ import annotations
@@ -30,7 +37,7 @@ CALLING_CHECKS = 6
 class VariantEvidence:
     planting_status: PlantingStatus
     true_alt_reads: int
-    min_alt_reads: int
+    min_covered_alt_reads: int  # not_covered below this many true ALT reads
     aligned_alt_reads: int | None  # None: the pipeline exposes no alignment
     happy_decision: str | None  # TRUTH BD: TP, FN, UNK; None: allele not in hap.py output
     happy_kind: str | None  # TRUTH BK: gm, am, lm, .
@@ -57,7 +64,9 @@ def _failures(
     allele_called = called or ev.happy_kind == "am"
     fails: list[OutcomeClass | None] = [
         OutcomeClass.NOT_SIMULATED if ev.planting_status != PlantingStatus.OK else None,
-        OutcomeClass.NOT_COVERED if ev.true_alt_reads < ev.min_alt_reads else None,
+        OutcomeClass.NOT_COVERED
+        if not called and ev.true_alt_reads < ev.min_covered_alt_reads
+        else None,
         OutcomeClass.MISMAPPED
         if not allele_called
         and ev.aligned_alt_reads is not None
