@@ -196,6 +196,10 @@ python scripts/background_diff.py --old configs/suites/acmg_sf32_full1.yaml \
   `exp_synthetic_del_v5q` are ready to run. To regenerate them (needs `mane_v1.5`,
   `clingen_gene_curation`, gnomAD and VEP), see the docstring of `scripts/generate_synthetic.py`;
   the generator's reports are in `configs/synthetic/*_reports/`.
+- **Analyses of the revision (Notes S4 and S5, Tables S6–S8):** fault injection, simulation with
+  error quality ~Q11 (`acmg_sf32_short3_errq11`), real HG002 through the tertiary analysis and the
+  held-out variants in ClinVar. Scripts and commands: `scripts/revision_r1/README.md` (release
+  1.1.0 or later).
 
 ### Runtime and cost
 

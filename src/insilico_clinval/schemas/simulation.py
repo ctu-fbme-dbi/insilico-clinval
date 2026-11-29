@@ -41,6 +41,11 @@ class IlluminaErrors(Contract):
     prob_mismatch_end: float | None = Field(default=None, ge=0, le=1)
     prob_insert: float | None = Field(default=None, ge=0, le=1)
     prob_deletion: float | None = Field(default=None, ge=0, le=1)
+    # PHRED quality of erroneous bases; Mason 2.0.9: mean 40 -> 30, SD 3 -> 15
+    mismatch_quality_mean_begin: float | None = Field(default=None, ge=0)
+    mismatch_quality_mean_end: float | None = Field(default=None, ge=0)
+    mismatch_quality_stddev_begin: float | None = Field(default=None, ge=0)
+    mismatch_quality_stddev_end: float | None = Field(default=None, ge=0)
 
 
 class SimulationProfile(Contract):

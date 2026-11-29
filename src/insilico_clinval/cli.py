@@ -160,6 +160,10 @@ MismappedOption = typer.Option(
     0.5, "--mismapped-fraction", min=0.0, max=1.0,
     help="mismapped if the alignment has fewer ALT reads than this fraction of the true ones.",
 )  # fmt: skip
+CoveredOption = typer.Option(
+    3, "--min-covered-alt-reads", min=1,
+    help="not_covered if a planted variant has fewer true ALT reads than this (simulation).",
+)  # fmt: skip
 EdgeOption = typer.Option(500, "--edge-bp", min=0, help="Trim of simulated segment ends (bp).")
 ThreadsOption = typer.Option(4, "--threads", min=1, help="hap.py threads.")
 SimReferenceOption = typer.Option(
@@ -799,6 +803,7 @@ def compare(
     confident_bed: Path | None = ConfidentBedOption,
     window_pad: int = WindowPadOption,
     mismapped_fraction: float = MismappedOption,
+    min_covered_alt_reads: int = CoveredOption,
     edge_bp: int = EdgeOption,
     threads: int = ThreadsOption,
     happy_gender: bool = HappyGenderOption,
@@ -818,8 +823,9 @@ def compare(
         if not path.is_file():
             raise _fail(f"stratum {role}: {path} not found", EXIT_INPUT)
     params = CompareParams(
-        window_pad=window_pad, mismapped_fraction=mismapped_fraction, edge_bp=edge_bp,
-        threads=threads, happy_gender=happy_gender,
+        window_pad=window_pad, mismapped_fraction=mismapped_fraction,
+        min_covered_alt_reads=min_covered_alt_reads, edge_bp=edge_bp, threads=threads,
+        happy_gender=happy_gender,
     )  # fmt: skip
     sexes = {s.sample_id: s.sex for s in cfg.samples}
     with _run_logging(out_dir, console=("insilico_clinval.compare",)):

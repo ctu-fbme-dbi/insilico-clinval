@@ -120,8 +120,9 @@ enforced by `simprep` instead of being assumed:
    `samtools sort` and `samtools index` use the profile's `threads`; their outputs do not depend
    on the thread count. The gzip bytes depend on the ISA-L level and the `isal` version.
 5. Planting check: every planted variant must be carried by ≥ `min_alt_reads` reads on each
-   carrying haplotype (`oH` tag); VAF and per-haplotype counts are kept for the comparison (`not_simulated`
-   / `not_covered`). Incomplete ⇒ exit 4 after writing all outputs.
+   carrying haplotype (`oH` tag); VAF and per-haplotype counts are kept for the comparison: a failed
+   check is `not_simulated`; `not_covered` is decided by `clinval compare --min-covered-alt-reads`
+   (default 3). Incomplete ⇒ exit 4 after writing all outputs.
 
 Region mode simulates only planted loci (fast; reads from paralogues come only from
 `extra_regions_bed`); genome mode simulates whole chromosomes (realistic off-target mapping, ~30x

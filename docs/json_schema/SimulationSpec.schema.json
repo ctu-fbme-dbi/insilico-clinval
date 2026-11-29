@@ -64,6 +64,58 @@
       "additionalProperties": false,
       "description": "Optional Mason Illumina error-model parameters; null = Mason's default.",
       "properties": {
+        "mismatch_quality_mean_begin": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mismatch Quality Mean Begin"
+        },
+        "mismatch_quality_mean_end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mismatch Quality Mean End"
+        },
+        "mismatch_quality_stddev_begin": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mismatch Quality Stddev Begin"
+        },
+        "mismatch_quality_stddev_end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mismatch Quality Stddev End"
+        },
         "prob_deletion": {
           "anyOf": [
             {

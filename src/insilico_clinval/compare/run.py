@@ -67,6 +67,7 @@ class CompareError(ValueError):
 class CompareParams:
     window_pad: int = 50
     mismapped_fraction: float = 0.5
+    min_covered_alt_reads: int = 3
     edge_bp: int = 500
     threads: int = 4
     happy_gender: bool = False  # pass the sample's sex to hap.py (--gender)
@@ -75,6 +76,7 @@ class CompareParams:
         return {
             "window_pad": self.window_pad,
             "mismapped_fraction": self.mismapped_fraction,
+            "min_covered_alt_reads": self.min_covered_alt_reads,
             "edge_bp": self.edge_bp,
             "happy_gender": "sample" if self.happy_gender else "auto",
         }
@@ -243,7 +245,7 @@ def compare_sample(
             ev = VariantEvidence(
                 planting_status=p.status,
                 true_alt_reads=p.alt_reads,
-                min_alt_reads=planting.min_alt_reads,
+                min_covered_alt_reads=params.min_covered_alt_reads,
                 aligned_alt_reads=counts.alt if counts else None,
                 happy_decision=hcall.decision if hcall else None,
                 happy_kind=hcall.kind if hcall else None,

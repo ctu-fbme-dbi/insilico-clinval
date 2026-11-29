@@ -70,7 +70,11 @@ def test_mason_args() -> None:
         {
             **PROFILE,
             "fragment": {"model": "uniform", "mean": 300, "sd": 0, "min": 250, "max": 350},
-            "illumina": {"prob_mismatch": 0.002, "prob_insert": 0.0001},
+            "illumina": {
+                "prob_mismatch": 0.002,
+                "prob_insert": 0.0001,
+                "mismatch_quality_mean_begin": 11,
+            },
             "threads": 2,
         }
     )
@@ -87,6 +91,8 @@ def test_mason_args() -> None:
     )
     text = " ".join(args)
     assert "-iv" not in args
+    assert "--illumina-mismatch-quality-mean-begin 11.0" in text
+    assert "--illumina-mismatch-quality-mean-end" not in text
     assert "-ir g.fa -n 10 --seed 5 --num-threads 2 --chunk-size 65536" in text
     assert "--fragment-size-model uniform" in text
     assert "--fragment-min-size 250 --fragment-max-size 350" in text

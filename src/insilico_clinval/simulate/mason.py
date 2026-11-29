@@ -38,6 +38,10 @@ _ILLUMINA_OPTIONS: dict[str, str] = {
     "prob_mismatch_end": "--illumina-prob-mismatch-end",
     "prob_insert": "--illumina-prob-insert",
     "prob_deletion": "--illumina-prob-deletion",
+    "mismatch_quality_mean_begin": "--illumina-mismatch-quality-mean-begin",
+    "mismatch_quality_mean_end": "--illumina-mismatch-quality-mean-end",
+    "mismatch_quality_stddev_begin": "--illumina-mismatch-quality-stddev-begin",
+    "mismatch_quality_stddev_end": "--illumina-mismatch-quality-stddev-end",
 }
 
 
