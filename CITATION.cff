@@ -11,7 +11,7 @@ authors:
     orcid: "https://orcid.org/0009-0000-4517-0570"
     affiliation: "Department of Biomedical Informatics, Faculty of Biomedical Engineering, Czech Technical University in Prague"
 version: "1.1.0"
-doi: "10.5281/zenodo.23859472"
+doi: "10.5281/zenodo.24652020"
 date-released: "2026-11-29"
 repository-code: "https://github.com/ctu-fbme-dbi/insilico-clinval"
 identifiers:
@@ -21,6 +21,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.23859473"
     description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24652020"
+    description: "Version 1.1.0"
 keywords:
   - clinical genome sequencing
   - pipeline validation
