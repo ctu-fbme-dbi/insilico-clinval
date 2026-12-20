@@ -8,9 +8,10 @@ variant had the ``calling`` level.
 The two simulation checks use separate thresholds. ``not_simulated`` follows the planting check
 (a carrying haplotype has fewer than ``min_alt_reads`` ALT reads in Mason's true alignments,
 default 1). ``not_covered`` applies to a variant that was planted but whose true ALT reads are
-fewer than ``min_covered_alt_reads`` (a comparison parameter, default 3): too few reads for any
-caller, so a miss there is a property of the simulation, not of the pipeline. A variant called
-with the right genotype is never ``not_covered``.
+fewer than ``min_covered_alt_reads`` (a comparison parameter, default 3): the simulation gave too
+little evidence, so a miss there is not counted against the pipeline. The default of 3 is a choice,
+not a detection limit: set it to the allele support the caller under test requires. A variant
+called with the right genotype is never ``not_covered``.
 """
 
 from __future__ import annotations

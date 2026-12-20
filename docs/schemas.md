@@ -382,7 +382,7 @@ only is not a false report (it has no expected report decision).
 | Class | Meaning |
 |---|---|
 | `not_simulated` | variant not present in simulated reads (true alignments) — framework error |
-| `not_covered` | planted (planting check `ok`) but fewer than `min_covered_alt_reads` (compare option, default 3) true ALT reads at the locus and not called with the right genotype — too few for any caller; the planting check's `min_alt_reads` (default 1) only decides `not_simulated` |
+| `not_covered` | planted (planting check `ok`) but fewer than `min_covered_alt_reads` (compare option, default 3) true ALT reads at the locus and not called with the right genotype — the simulation gave too little evidence; set the threshold to the allele support your caller requires; the planting check's `min_alt_reads` (default 1) only decides `not_simulated` |
 | `mismapped` | allele not called and reads carrying it not aligned to the true locus (e.g. paralogues); a called allele is never `mismapped`, because aligners clip reads around long indels |
 | `not_called` | absent from raw VCF |
 | `filtered` | in raw VCF but removed / FILTER≠PASS |
